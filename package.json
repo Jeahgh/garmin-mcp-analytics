@@ -15,6 +15,12 @@
     "dev": "tsup --watch",
     "start": "node build/index.js",
     "setup": "node build/setup.js",
+    "check:garmin": "node build/cli/check-garmin.js",
+    "export:history": "node build/cli/export-history.js",
+    "export:week": "node build/cli/export-week.js",
+    "summarize": "node build/cli/summarize-report.js",
+    "report:visual": "node build/cli/generate-visual-report.js",
+    "report:week:technical": "node build/cli/generate-week-technical-report.js",
     "prepublishOnly": "tsup"
   },
   "keywords": [
@@ -31,14 +37,15 @@
     "@modelcontextprotocol/sdk": "^1.12.1",
     "axios": "^1.7.9",
     "axios-cookiejar-support": "^5.0.5",
+    "dotenv": "^17.4.2",
     "oauth-1.0a": "^2.2.6",
+    "openai": "^6.42.0",
     "tough-cookie": "^5.1.2",
     "zod": "^3.24.2"
   },
   "devDependencies": {
     "@types/node": "^22.13.4",
     "@types/tough-cookie": "^4.0.5",
-    "dotenv": "^17.3.1",
     "tsup": "^8.5.1",
     "typescript": "^5.7.3",
     "vitest": "^4.0.18"

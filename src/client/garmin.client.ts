@@ -259,6 +259,10 @@ export class GarminClient {
     return this.request(`${USER_SUMMARY_ENDPOINT}/${this.displayName}?calendarDate=${resolvedDate}`);
   }
 
+  async getSteps(date?: string): Promise<unknown> {
+    return this.getDailySummary(date);
+  }
+
   async getStepsChart(date?: string): Promise<unknown> {
     const resolvedDate = date ?? todayString();
     return this.request(`${STEPS_CHART_ENDPOINT}/${this.displayName}?date=${resolvedDate}`);
@@ -370,6 +374,10 @@ export class GarminClient {
   async getDailyWeighIns(date?: string): Promise<unknown> {
     const resolvedDate = date ?? todayString();
     return this.request(`${WEIGHT_DAY_VIEW_ENDPOINT}/${resolvedDate}?includeAll=true`);
+  }
+
+  async getLatestWeight(): Promise<unknown> {
+    return this.getDailyWeighIns();
   }
 
   async getWeighIns(startDate: string, endDate: string): Promise<unknown> {

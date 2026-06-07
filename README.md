@@ -211,6 +211,17 @@ To test locally:
 GARMIN_EMAIL=you@email.com GARMIN_PASSWORD=yourpass npm start
 ```
 
+## Local analysis workflow
+
+This fork includes local scripts for personal Garmin analysis:
+
+- `npm run check:garmin` validates credentials.
+- `npm run export:history` exports all available activity history and builds weekly/monthly/yearly summaries.
+- `npm run export:week` exports a detailed week with activity and health signals.
+- `npm run summarize` generates Markdown insights with OpenAI using `OPENAI_API_KEY` and `OPENAI_MODEL`.
+
+See [LOCAL_ANALYSIS.md](LOCAL_ANALYSIS.md) for the end-to-end setup and command sequence.
+
 ## Credits
 
 - API endpoints and authentication flow based on [`python-garminconnect`](https://github.com/cyberjunky/python-garminconnect) by [cyberjunky](https://github.com/cyberjunky)

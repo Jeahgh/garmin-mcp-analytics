@@ -1,5 +1,8 @@
+import dotenv from 'dotenv';
 import readline from 'node:readline';
 import { GarminAuth } from './client';
+
+dotenv.config({ quiet: true });
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stderr });
 

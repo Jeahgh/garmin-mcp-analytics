@@ -1,3 +1,4 @@
+import dotenv from 'dotenv';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { GarminClient } from './client';
@@ -16,6 +17,8 @@ import {
   registerChallengeTools,
   registerWriteTools,
 } from './tools';
+
+dotenv.config({ quiet: true });
 
 const GARMIN_EMAIL = process.env.GARMIN_EMAIL;
 const GARMIN_PASSWORD = process.env.GARMIN_PASSWORD;
